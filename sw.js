@@ -1,4 +1,4 @@
-const CACHE = "workspace-home-v45";
+const CACHE = "workspace-home-v46";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./background.jpg"];
 
 self.addEventListener("install", e => {
