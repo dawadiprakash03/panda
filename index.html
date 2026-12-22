@@ -1911,6 +1911,8 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
 
 <section id="social" hidden>
 <div class="sec"><h2>Social</h2></div>
+<div class="nut-pick tabpick" id="socTabs"><button type="button" class="chip on nut-opt" data-so="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Social</button><button type="button" class="chip nut-opt" data-so="gw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Google Workspace</button></div>
+<div id="so-social">
 <div class="panel home-ws" id="usagePanel"><details open><summary><span>Time used</span></summary><div id="usageBody"></div></details></div>
 <div class="panel home-ws" id="appsPanel"><details open><summary><span>Apps used</span></summary><div id="appsBody"></div></details></div>
 <div class="social-sections" id="socialSections">
@@ -2043,7 +2045,8 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
       <p class="soc-hint">WhatsApp does not allow other websites to sign you in, so this opens WhatsApp’s own login page. On it, scan the QR code with WhatsApp on your phone (Settings, Linked devices).</p>
     </section>
 </div>
-<div class="sec" id="gsuiteBlock"><h2>Google Workspace</h2></div>
+</div>
+<div id="so-gw" hidden>
   <div class="panel" style="margin-bottom:16px">
     <h2>Daily exports &amp; sync</h2>
     <p class="mut" style="margin:0 0 12px">Format today’s weekly report for Google Docs and export all nutrients systematically for Google Sheets.</p>
@@ -2101,6 +2104,7 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
       <div id="gsList-slides" style="margin-top:12px"></div>
     </section>
   </div>
+</div>
 </section>
 
 
@@ -2241,6 +2245,8 @@ function clearDoc(){ed=null;img='';['dt','din','dyr','dref','dlk','dno'].forEach
 function saveDoc(){const t=$('#dt').value.trim();if(!t){toast('Add a title for the document.');return}
 const o={id:ed||uid(),t,ty:$('#dty').value,inst:$('#din').value.trim(),yr:$('#dyr').value.trim(),ref:$('#dref').value.trim(),link:$('#dlk').value.trim(),note:$('#dno').value.trim(),img};
 const n=ed?docs.map(x=>x.id===ed?o:x):[o,...docs];if(!sv('ws_docs',n))return;docs=n;clearDoc();rd();toast('Document saved.')}
+function socTab(k){['social','gw'].forEach(n=>{const e=$('#so-'+n);if(e)e.hidden=n!==k});document.querySelectorAll('[data-so]').forEach(c=>c.classList.toggle('on',c.dataset.so===k));lensPlace($('#socTabs'))}
+$('#socTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-so]');if(b)socTab(b.dataset.so)});
 function todoTab(k){['add','view'].forEach(n=>{const e=$('#t-'+n);if(e)e.hidden=n!==k});document.querySelectorAll('[data-ts]').forEach(c=>c.classList.toggle('on',c.dataset.ts===k));lensPlace($('#todoTabs'));lensPlace($('#tchips'),true)}
 $('#todoTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(b)todoTab(b.dataset.ts)});
 function docTab(k){['add','search'].forEach(n=>{const e=$('#d-'+n);if(e)e.hidden=n!==k});document.querySelectorAll('[data-ds]').forEach(c=>c.classList.toggle('on',c.dataset.ds===k));lensPlace($('#docTabs'))}
@@ -2964,7 +2970,7 @@ function lensPlace(w,still){
 }
 const lensRO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>lensPlace(e.target,true))):null;
 function lensInit(w){if(!w||w._lens)return;w._lens=1;if(w.matches('.gs,#tchips'))w.classList.add('lens-wrap');lensPlace(w,true);if(lensRO)lensRO.observe(w)}
-setTimeout(()=>['#gymTabs','#todoTabs','#docTabs'].forEach(q=>lensInit($(q))),0);
+setTimeout(()=>['#gymTabs','#todoTabs','#docTabs','#socTabs'].forEach(q=>lensInit($(q))),0);
 /* ===== Nutrients: glass highlight + single-bubble animation ===== */
 function placeLens(still){
  const pick=$('#nutPick');if(!pick)return;
