@@ -1711,10 +1711,24 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
 <body>
 <div class="nav-scrim" id="navScrim"></div>
 <div class="nv" id="noteView" hidden><div class="nv-card" role="dialog" aria-modal="true" aria-labelledby="nvT"><div class="nv-head"><h2 id="nvT"></h2><button type="button" class="nav-x" id="nvX" aria-label="Close">✕</button></div><p class="nv-meta" id="nvM"></p><div class="nv-body" id="nvB"></div><div class="row"><button type="button" class="btn" id="nvE">Edit note</button><button type="button" class="ghost" id="nvC">Close</button></div></div></div>
+<div class="nv" id="bioGate" hidden>
+  <div class="nv-card" role="dialog" aria-modal="true" aria-labelledby="bioTitle">
+    <div class="nv-head">
+      <h2 id="bioTitle">Biometric unlock</h2>
+      <button type="button" class="nav-x" id="bioSkip" aria-label="Continue without biometrics">✕</button>
+    </div>
+    <p class="nv-meta" id="bioStatus">Use fingerprint or Face ID on this device to unlock Panda.</p>
+    <div class="row" style="margin-top:16px">
+      <button type="button" class="btn" id="bioUnlockBtn">Unlock with biometrics</button>
+      <button type="button" class="ghost" id="bioEnrollBtn">Set up on this phone</button>
+    </div>
+  </div>
+</div>
+
 <nav id="sidenav" aria-label="Sections">
 <div class="nav-top"><span class="nav-title">My Workspace</span><button type="button" class="nav-x" id="navClose" aria-label="Close menu">✕</button></div>
 <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
-<details open><summary>Workspace</summary><button type="button" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>To-do list</button><button type="button" data-tab="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Documents</button><button type="button" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Notes</button></details>
+<details open><summary>Workspace</summary><button type="button" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>To-do list</button><button type="button" data-tab="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Documents</button><button type="button" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Notes</button><button type="button" data-tab="gsuite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>Google Apps</button></details>
 <details open><summary>Health</summary><button type="button" data-tab="gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Gym</button><button type="button" data-tab="nutrients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Nutrients</button></details>
 <details open><summary>Connect</summary><button type="button" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Social</button></details>
 <details open><summary>Future plans</summary><button type="button" data-tab="fp-gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Gym</button><button type="button" data-tab="fp-agro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg>Agro Farm</button><button type="button" data-tab="fp-mart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Mart</button></details>
@@ -1750,7 +1764,7 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
 <div class="usage-grid" id="homeNoteStats"></div></div>
 <div class="panel home-ws home-pin"><details open><summary><span>Pin</span><small class="pin-count" id="hs-pin"></small></summary><div id="homeNoteList"></div></details></div>
 <div class="panel home-ws"><details open><summary><span>My Workspace</span></summary>
-<div class="home-grid"><button type="button" class="home-tile" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><b>To-do list</b><small id="hs-todo"></small></button><button type="button" class="home-tile" data-tab="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg><b>Documents</b><small id="hs-docs"></small></button><button type="button" class="home-tile" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b>Notes</b><small id="hs-notes"></small></button><button type="button" class="home-tile" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Social</b><small id="hs-social"></small></button></div></details></div>
+<div class="home-grid"><button type="button" class="home-tile" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><b>To-do list</b><small id="hs-todo"></small></button><button type="button" class="home-tile" data-tab="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg><b>Documents</b><small id="hs-docs"></small></button><button type="button" class="home-tile" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b>Notes</b><small id="hs-notes"></small></button><button type="button" class="home-tile" data-tab="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Social</b><small id="hs-social"></small></button><button type="button" class="home-tile" data-tab="gsuite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><b>Google Apps</b><small id="hs-gsuite">Docs, Sheets, Slides</small></button></div></details></div>
 <div class="panel"><h2>Health</h2><div class="home-grid"><button type="button" class="home-tile" data-tab="gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><b>Gym</b><small id="hs-gym"></small></button><button type="button" class="home-tile" data-tab="nutrients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>Nutrients</b><small id="hs-nut"></small></button></div></div>
 <div class="panel"><h2>Future plans</h2><div class="home-grid"><button type="button" class="home-tile" data-tab="fp-gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><b>Gym</b><small id="hs-fg"></small></button><button type="button" class="home-tile" data-tab="fp-agro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg><b>Agro Farm</b><small id="hs-fa"></small></button><button type="button" class="home-tile" data-tab="fp-mart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><b>Mart</b><small id="hs-fm"></small></button></div></div>
 </section>
@@ -2031,6 +2045,66 @@ body::before{inset:0 0 auto 0;height:100vh;height:100lvh;transform:translateZ(0)
 </div>
 </section>
 
+<section id="gsuite" hidden>
+  <div class="sec"><h2>Google Workspace</h2></div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2>Daily exports &amp; sync</h2>
+    <p class="mut" style="margin:0 0 12px">Format today’s weekly report for Google Docs and export all nutrients systematically for Google Sheets.</p>
+    <div class="row">
+      <button type="button" class="btn" id="gsDocReportBtn">Copy &amp; download Docs report</button>
+      <button type="button" class="ghost" id="gsSheetNutBtn">Copy &amp; download Sheets CSV</button>
+      <button type="button" class="ghost" id="gsBioOpenBtn">Biometric settings</button>
+    </div>
+    <textarea id="gsExportPreview" readonly style="margin-top:12px;min-height:110px" placeholder="Formatted Docs report or Sheets CSV preview appears here..."></textarea>
+  </div>
+  <div class="social-sections" id="gsuiteSections">
+    <section class="soc-panel" data-gsapp="docs">
+      <div class="soc-panel-head">
+        <div class="soc-logo" style="background:#4285F4">Docs</div>
+        <div class="soc-panel-title"><h2>Google Docs</h2><small>Daily formatted reports &amp; links</small></div>
+      </div>
+      <div class="soc-form">
+        <label><strong class="field-lbl">Title</strong><input type="text" id="gsDocsTitle" placeholder="e.g. Dec 2026 Weekly Report"></label>
+        <label><strong class="field-lbl">Link</strong><input type="url" id="gsDocsUrl" placeholder="https://docs.google.com/document/d/..."></label>
+      </div>
+      <div class="soc-footer">
+        <button type="button" class="btn" data-gsapp-add="docs">Save link</button>
+        <a class="ghost soc-open" href="https://docs.google.com/document/create" target="_blank" rel="noopener">+ New Doc</a>
+      </div>
+      <div id="gsList-docs" style="margin-top:12px"></div>
+    </section>
+    <section class="soc-panel" data-gsapp="sheets">
+      <div class="soc-panel-head">
+        <div class="soc-logo" style="background:#0F9D58">Sheets</div>
+        <div class="soc-panel-title"><h2>Google Sheets</h2><small>Systematic nutrients log &amp; links</small></div>
+      </div>
+      <div class="soc-form">
+        <label><strong class="field-lbl">Title</strong><input type="text" id="gsSheetsTitle" placeholder="e.g. Nutrients Tracker"></label>
+        <label><strong class="field-lbl">Link</strong><input type="url" id="gsSheetsUrl" placeholder="https://docs.google.com/spreadsheets/d/..."></label>
+      </div>
+      <div class="soc-footer">
+        <button type="button" class="btn" data-gsapp-add="sheets">Save link</button>
+        <a class="ghost soc-open" href="https://docs.google.com/spreadsheets/create" target="_blank" rel="noopener">+ New Sheet</a>
+      </div>
+      <div id="gsList-sheets" style="margin-top:12px"></div>
+    </section>
+    <section class="soc-panel" data-gsapp="slides">
+      <div class="soc-panel-head">
+        <div class="soc-logo" style="background:#F4B400;color:#392519">Slides</div>
+        <div class="soc-panel-title"><h2>Google Slides</h2><small>Decks, reviews &amp; links</small></div>
+      </div>
+      <div class="soc-form">
+        <label><strong class="field-lbl">Title</strong><input type="text" id="gsSlidesTitle" placeholder="e.g. Demo Day Deck"></label>
+        <label><strong class="field-lbl">Link</strong><input type="url" id="gsSlidesUrl" placeholder="https://docs.google.com/presentation/d/..."></label>
+      </div>
+      <div class="soc-footer">
+        <button type="button" class="btn" data-gsapp-add="slides">Save link</button>
+        <a class="ghost soc-open" href="https://docs.google.com/presentation/create" target="_blank" rel="noopener">+ New Slide</a>
+      </div>
+      <div id="gsList-slides" style="margin-top:12px"></div>
+    </section>
+  </div>
+</section>
 
 
 <div class="foot">
@@ -2067,7 +2141,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 /* sv = save a change (also queues it for the server). svq = quiet save, used for seeds and for data that came from the server. */
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));SYNC.touch(k);return true}catch(e){toast('Could not save. Browser storage is full or blocked. Try removing a scan.');return false}}
 function svq(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-const LS_OF={tasks:'ws_tasks',docs:'ws_docs',notes:'ws_notes',social:'ws_social_v2',gym:'ws_gym_v1',plans:'ws_plans_v1',usage:'ws_usage_v2'},SYNC_KEYS=Object.keys(LS_OF);
+const LS_OF={tasks:'ws_tasks',docs:'ws_docs',notes:'ws_notes',gsuite:'ws_gsuite_v1',social:'ws_social_v2',gym:'ws_gym_v1',plans:'ws_plans_v1',usage:'ws_usage_v2'},SYNC_KEYS=Object.keys(LS_OF);
 const SYNC={meta:Object.assign({rev:{},dirty:{},uid:'',synced:false},ld('ws_sync_meta',{})),seq:{},busy:false,again:false,paused:false,timer:null,
 touch(k){const key=SYNC_KEYS.find(x=>LS_OF[x]===k);if(!key)return;this.seq[key]=(this.seq[key]||0)+1;this.meta.dirty[key]=1;saveMeta();schedSync(700)}};
 function saveMeta(){try{localStorage.setItem('ws_sync_meta',JSON.stringify(SYNC.meta))}catch(e){}}
@@ -2088,9 +2162,11 @@ if(!notes){notes=[{id:uid(),t:'Welcome',b:'Keep anything important here: contact
 let tf='all',showDone=true,ed=null,img='',en=null;
 
 /* tabs */
-const TAB_ORDER=['home','todo','docs','notes','gym','nutrients','fp-gym','fp-agro','fp-mart','social','skills'];
+const TAB_ORDER=['home','todo','docs','notes','gsuite','gym','nutrients','fp-gym','fp-agro','fp-mart','social'];
 let _activeTab=null;
 function tab(n){
+  if(typeof closeNav==='function')closeNav();
+  if(n!=='nutrients'){cancelAnimationFrame(_dropRaf);const d=$('#nutDrop');if(d)d.style.display='none';}
   const prevIdx=TAB_ORDER.indexOf(_activeTab);
   const nextIdx=TAB_ORDER.indexOf(n);
   const isMobile=window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches;
@@ -2508,7 +2584,7 @@ function buildBackupPayload(){
 }
 function mergeById(existing, incoming, keyFn){
   const map = new Map();
-  (existing || []).forEach(x => map.set(x.id, x));
+  (existing || []).forEach(x => { if(x && x.id) map.set(x.id, x); });
   (incoming || []).forEach(x => {
     if(!x || !x.id) return;
     const prev = map.get(x.id);
@@ -3106,7 +3182,7 @@ function gaddlift(){const kg=parseFloat($('#glK').value);if(!(kg>0)){toast('Type
  const r=parseInt($('#glR').value,10);
  const n={...G,lifts:[...(G.lifts||[]),{id:uid(),d:$('#glD').value||today(),k:liftSel,kg:Math.round(kg*10)/10,r:r>0?String(r):''}]};
  if(!sv('ws_gym_v1',n))return;G=n;$('#glK').value='';$('#glR').value='';rlift(true);toast(lnm(liftSel)+' saved.')}
-function rgym(){rghero();rgcal();rgph();rgwk();rlift();rwr();if(!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#nutrientGroups input,#nutrientGroups select')))renderNutrients()}
+function rgym(){rghero();rgcal();rgph();rgwk();rlift();rwr();const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#nutrientGroups')))renderNutrients()}
 document.addEventListener('click',e=>{
 const o=e.target.closest('[data-mn]'),im=e.target.closest('.mm');
 if(o){const m=o.nextElementSibling,was=m.hidden;document.querySelectorAll('.mm').forEach(x=>x.hidden=true);m.hidden=!was;return}
@@ -3153,7 +3229,7 @@ function showAcct(user,needLogin){
 function socialBusy(){const w=$('#socialSections');return !!(w&&w.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))}
 function applyRemote(k,val){
   svq(LS_OF[k],val);
-  if(k==='tasks'){tasks=val;rt()}else if(k==='docs'){docs=val;rd()}else if(k==='notes'){notes=val;rn()}else if(k==='gym'){G=val;rgym()}else if(k==='plans'){rplans()}else if(k==='usage'){onUsageRemote(val)}else rsocial();
+  if(k==='tasks'){tasks=val;rt()}else if(k==='docs'){docs=val;rd()}else if(k==='notes'){notes=val;rn()}else if(k==='gsuite'){gsuite=val;rgsuite()}else if(k==='gym'){G=val;rgym()}else if(k==='plans'){rplans()}else if(k==='usage'){onUsageRemote(val)}else rsocial();
 }
 function wipeLocal(){Object.values(LS_OF).concat(['ws_social','ws_sync_meta']).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
 function applySyncResult(res,sent,seqAt){
@@ -3203,7 +3279,152 @@ async function syncNow(){
 }
 $('#signOutBtn').onclick=async()=>{
   const b=$('#signOutBtn');b.disabled=true;b.textContent='Saving…';
-  await syncNow();
+  await 
+let gsuite = ld('ws_gsuite_v1', { docs: [], sheets: [], slides: [] });
+function rgsuite() {
+  ['docs', 'sheets', 'slides'].forEach(k => {
+    const el = $('#gsList-' + k);
+    if (!el) return;
+    const list = gsuite[k] || [];
+    el.innerHTML = list.length
+      ? list.map(x => `<div class="home-note" style="cursor:default"><a href="${esc(url(x.url))}" target="_blank" rel="noopener" style="flex:1;color:var(--tx);text-decoration:none;font-weight:600">${esc(x.title)}</a><button type="button" class="soc-clear-btn" data-gsapp-del="${k}" data-id="${x.id}" style="margin:0">Remove</button></div>`).join('')
+      : '<p class="mut" style="margin:4px 0 0">No saved links yet.</p>';
+  });
+  const hs = $('#hs-gsuite');
+  if (hs) {
+    const total = (gsuite.docs||[]).length + (gsuite.sheets||[]).length + (gsuite.slides||[]).length;
+    hs.textContent = total ? `${total} saved` : 'Docs, Sheets, Slides';
+  }
+}
+function buildDailyDocsReport() {
+  const d = today();
+  const log = (G.log || {})[d] || {};
+  const plan = (G.plan || {})[d] || {};
+  const nut = (G.nutLog || {})[d] || {};
+  const nutLines = NUTRIENT_TYPES.map(t => {
+    const rows = nut[t] || [];
+    if (!rows.length) return `- ${t}: None logged`;
+    return `- ${t}: ` + rows.map(r => t === 'Tea'
+      ? `${r.source || 'Tea'} (${r.cups || 0} cups, sugar: ${r.sugar || 'no'})`
+      : `${r.source || 'Item'} (${r.grams || 0} g)`).join('; ');
+  });
+  return [
+    `# Daily Weekly Report — ${d}`,
+    `- Workout Plan: ${plan.g || 'Not set'}${plan.n ? ` (${plan.n})` : ''}`,
+    `- Gym Status: ${log.g === '1' ? 'Done' : log.g === '0' ? 'Not done' : 'Not set'}`,
+    `- Water: ${log.w || 0} L | Calories: ${log.c || 0} kcal`,
+    `## Progress`, log.p || 'None',
+    `## Achievements`, log.a || 'None',
+    `## Mistakes`, log.m || 'None',
+    `## Corrections`, log.f || 'None',
+    `## Nutrients`, ...nutLines
+  ].join('\n');
+}
+function buildNutrientsCsv() {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Date', 'Category', 'Item', 'Amount', 'Unit', 'Sugar', 'Source'].map(q).join(',')];
+  const log = G.nutLog || {};
+  Object.keys(log).sort().forEach(d => {
+    NUTRIENT_TYPES.forEach(t => {
+      (log[d][t] || []).forEach(r => {
+        rows.push([d, t, r.source || '', t === 'Tea' ? (r.cups || 0) : (r.grams || 0), t === 'Tea' ? 'cups' : 'g', t === 'Tea' ? (r.sugar || 'no') : '', 'daily_log'].map(q).join(','));
+      });
+    });
+  });
+  NUTRIENT_TYPES.forEach(t => {
+    ((G.nutrients || {})[t] || []).forEach(r => {
+      if (!r.source) return;
+      rows.push([today(), t, r.source, t === 'Tea' ? (r.cups || 0) : (r.grams || 0), t === 'Tea' ? 'cups' : 'g', t === 'Tea' ? (r.sugar || 'no') : '', 'current_list'].map(q).join(','));
+    });
+  });
+  return rows.join('\n');
+}
+function downloadText(name, mime, text) {
+  const blob = new Blob([text], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-gsapp-add]');
+  if (add) {
+    const k = add.dataset.gsappAdd;
+    const map = { docs: ['#gsDocsTitle', '#gsDocsUrl'], sheets: ['#gsSheetsTitle', '#gsSheetsUrl'], slides: ['#gsSlidesTitle', '#gsSlidesUrl'] };
+    const tEl = $(map[k][0]), uEl = $(map[k][1]);
+    if (!uEl.value.trim()) return toast('Paste a Google link first.');
+    const next = { ...gsuite, [k]: [{ id: uid(), title: tEl.value.trim() || 'Untitled', url: uEl.value.trim() }, ...(gsuite[k] || [])] };
+    if (sv('ws_gsuite_v1', next)) { gsuite = next; tEl.value = ''; uEl.value = ''; rgsuite(); toast('Saved.'); }
+  }
+  const del = e.target.closest('[data-gsapp-del]');
+  if (del) {
+    const next = { ...gsuite, [del.dataset.gsappDel]: (gsuite[del.dataset.gsappDel] || []).filter(x => x.id !== del.dataset.id) };
+    if (sv('ws_gsuite_v1', next)) { gsuite = next; rgsuite(); }
+  }
+  if (e.target.closest('#gsDocReportBtn')) {
+    const txt = buildDailyDocsReport();
+    $('#gsExportPreview').value = txt;
+    downloadText(`weekly-report-${today()}.md`, 'text/markdown;charset=utf-8', txt);
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    toast('Docs report copied & downloaded.');
+  }
+  if (e.target.closest('#gsSheetNutBtn')) {
+    const csv = buildNutrientsCsv();
+    $('#gsExportPreview').value = csv;
+    downloadText(`nutrients-${today()}.csv`, 'text/csv;charset=utf-8', csv);
+    navigator.clipboard?.writeText(csv).catch(() => {});
+    toast('Sheets CSV copied & downloaded.');
+  }
+});
+const BIO_KEY = 'ws_bio_cred_v1';
+const isMobileBio = () => window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches && !!(window.PublicKeyCredential && navigator.credentials);
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function enrollBiometric() {
+  const chal = crypto.getRandomValues(new Uint8Array(32));
+  const userId = crypto.getRandomValues(new Uint8Array(16));
+  const cred = await navigator.credentials.create({
+    publicKey: {
+      challenge: chal,
+      rp: { name: 'Panda Workspace' },
+      user: { id: userId, name: 'panda@local', displayName: 'Panda User' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+      timeout: 60000
+    }
+  });
+  localStorage.setItem(BIO_KEY, toB64(cred.rawId));
+  $('#bioGate').hidden = true;
+  sessionStorage.setItem('ws_bio_ok', '1');
+  toast('Biometrics enabled on this device.');
+}
+async function unlockBiometric() {
+  const raw = localStorage.getItem(BIO_KEY);
+  if (!raw) return enrollBiometric();
+  await navigator.credentials.get({
+    publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{ type: 'public-key', id: fromB64(raw), transports: ['internal'] }],
+      userVerification: 'required',
+      timeout: 60000
+    }
+  });
+  $('#bioGate').hidden = true;
+  sessionStorage.setItem('ws_bio_ok', '1');
+  toast('Unlocked.');
+}
+$('#bioUnlockBtn')?.addEventListener('click', () => unlockBiometric().catch(() => { $('#bioStatus').textContent = 'Biometric check failed or was cancelled.'; }));
+$('#bioEnrollBtn')?.addEventListener('click', () => enrollBiometric().catch(() => { $('#bioStatus').textContent = 'Could not register biometrics on this browser.'; }));
+$('#bioSkip')?.addEventListener('click', () => { $('#bioGate').hidden = true; });
+$('#gsBioOpenBtn')?.addEventListener('click', () => { $('#bioGate').hidden = false; });
+if (isMobileBio() && localStorage.getItem(BIO_KEY) && sessionStorage.getItem('ws_bio_ok') !== '1') {
+  $('#bioGate').hidden = false;
+  unlockBiometric().catch(() => {});
+}
+rgsuite();
+
+syncNow();
   const pending=Object.keys(SYNC.meta.dirty).some(k=>SYNC.meta.dirty[k]);
   if(pending&&!confirm('Some changes have not reached the server yet. Sign out anyway? Those changes will be lost.')){b.disabled=false;b.textContent='Sign out';return}
   SYNC.paused=true;wipeLocal();                             // your data stays on the server; nothing is left behind on a shared device
