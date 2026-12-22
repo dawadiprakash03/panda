@@ -3277,9 +3277,6 @@ async function syncNow(){
     if(SYNC.again){SYNC.again=false;schedSync(200)}
   }
 }
-$('#signOutBtn').onclick=async()=>{
-  const b=$('#signOutBtn');b.disabled=true;b.textContent='Saving…';
-  await 
 let gsuite = ld('ws_gsuite_v1', { docs: [], sheets: [], slides: [] });
 function rgsuite() {
   ['docs', 'sheets', 'slides'].forEach(k => {
@@ -3424,7 +3421,9 @@ if (isMobileBio() && localStorage.getItem(BIO_KEY) && sessionStorage.getItem('ws
 }
 rgsuite();
 
-syncNow();
+$('#signOutBtn').onclick=async()=>{
+  const b=$('#signOutBtn');b.disabled=true;b.textContent='Saving…';
+  await syncNow();
   const pending=Object.keys(SYNC.meta.dirty).some(k=>SYNC.meta.dirty[k]);
   if(pending&&!confirm('Some changes have not reached the server yet. Sign out anyway? Those changes will be lost.')){b.disabled=false;b.textContent='Sign out';return}
   SYNC.paused=true;wipeLocal();                             // your data stays on the server; nothing is left behind on a shared device
