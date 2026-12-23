@@ -856,7 +856,7 @@ def default_data() -> dict[str, Any]:
 # Storage: one JSON file per account, with a revision number per collection
 # ---------------------------------------------------------------------------
 
-SYNC_KEYS = ("tasks", "docs", "notes", "social", "gym", "plans", "usage")
+SYNC_KEYS = ("tasks", "docs", "notes", "social", "gym", "plans", "usage", "gsuite")
 MAX_BODY_BYTES = 40 * 1024 * 1024
 MAX_ITEMS = 20000
 _LOCK = threading.RLock()
@@ -877,7 +877,7 @@ STATIC_ALLOW = {
 
 
 def _empty_for(key: str) -> Any:
-    return {} if key in ("social", "gym", "plans", "usage") else []
+    return {} if key in ("social", "gym", "plans", "usage", "gsuite") else []
 
 
 def data_path_for(user_key: str) -> Path:
@@ -941,7 +941,7 @@ def merge_by_id(
 
 
 def valid_collection(key: str, value: Any) -> bool:
-    if key in ("social", "gym", "plans", "usage"):
+    if key in ("social", "gym", "plans", "usage", "gsuite"):
         return isinstance(value, dict) and len(value) <= 100
     return (
         isinstance(value, list)
@@ -960,6 +960,9 @@ def merge_conflict(key: str, server_val: Any, client_val: Any) -> Any:
             if not isinstance(cur, dict) or (isinstance(ent, dict) and ent.get("u", 0) >= cur.get("u", 0)):
                 out[dev] = ent
         return out
+    if key == "gsuite":
+        s, c = dict(server_val or {}), dict(client_val or {})
+        return {k: merge_by_id(list(s.get(k) or []), list(c.get(k) or [])) for k in ("docs", "sheets", "slides")}
     if key in ("social", "plans"):
         return {**(server_val or {}), **(client_val or {})}
     if key == "gym":
