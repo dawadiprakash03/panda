@@ -1127,6 +1127,11 @@ input:focus,select:focus,textarea:focus{border-color:#8c6748;box-shadow:0 0 0 3p
 .wk{display:grid;gap:10px}.wd{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:grid;grid-template-columns:120px 1fr;gap:8px 14px}
 .wd.now{border-color:var(--ac)}.wd h3 small{display:block;color:var(--mut);font-weight:400}.wd>div{display:grid;gap:8px}.wd textarea{min-height:56px}
 @media(max-width:600px){.wd{grid-template-columns:1fr}}
+.ex-sec{border:1px solid var(--bd);border-radius:12px;padding:10px;display:grid;gap:8px}.ex-sec h4{margin:0;font-size:.96rem}
+.ex-row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:.86rem}
+.ex-row.ex-head{font-size:.72rem;font-weight:700;color:var(--mut);text-align:center}
+.ex-row input{width:100%;min-width:0;box-sizing:border-box;text-align:center;padding:8px 2px}
+@media(max-width:600px){.ex-row{grid-template-columns:repeat(4,minmax(0,1fr))}.ex-row>span:first-child{grid-column:1/-1}.ex-head>span:first-child{display:none}}
 .chart svg{width:100%;height:auto;margin-top:14px}.bt{fill:var(--tx);font:13px system-ui,sans-serif}.bb{fill:var(--ac)}
 
 .menu-btn{position:absolute;left:0;top:4px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border:1px solid #ddcfbd;border-radius:13px;background:#fffaf3;color:#563622;cursor:pointer;padding:0}.menu-btn:hover{background:#f1e6d6}
@@ -3114,10 +3119,20 @@ function rgwt(){const host=$('#gwtBody');if(!host)return;
  const dots=pts.map((p,i)=>`<circle class="dt" cx="${X(p).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="5" style="animation-delay:${(.15+1.1*i/pts.length).toFixed(2)}s"/>${show(i)?`<text class="vl" x="${X(p).toFixed(1)}" y="${(Y(p.w)-11).toFixed(1)}" text-anchor="middle" style="animation-delay:${(.2+1.1*i/pts.length).toFixed(2)}s">${fm(p.w)}</text>`:''}`).join('');
  const xl=pts.length===1?`<text class="al" x="${(L+(W-L-R)/2)}" y="${H-12}" text-anchor="middle">${dl(pts[0].d)}</text>`:`<text class="al" x="${X(pts[0]).toFixed(1)}" y="${H-12}" text-anchor="start">${dl(pts[0].d)}</text><text class="al" x="${W-R}" y="${H-12}" text-anchor="end">${dl(pts[pts.length-1].d)}</text>`;
  host.innerHTML=stats+`<svg class="wt-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight graph in kilograms"><defs><linearGradient id="wtFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#79583d" stop-opacity=".28"/><stop offset="1" stop-color="#79583d" stop-opacity="0"/></linearGradient></defs>${grid}${area?`<path class="ar" d="${area}"/>`:''}${pts.length>1?`<path class="ln" pathLength="1" d="${line}"/>`:''}${dots}${xl}</svg>`}
+const EX={'Chest':['Chest press','Incline chest press','Cable fly'],'Biceps':['Biceps curl','Hammer curl','Cable curl'],
+'Back':['Lat pulldown','Cable row','T-bar row','Single-hand row'],'Triceps':['Rope pushdown','Overhead rope extension','Two-hand dumbbell overhead extension','Single-hand cable pushdown'],
+'Legs':['Squats','Leg press','Leg extension','Leg curl','Bulgarian split squat','Calf raises'],
+'Shoulders':['Dumbbell press','Lateral raises','Rear delt fly','Traps (shrugs)'],'Forearms':['Forearm curl','Reverse bar curl','Hammer curl']};
+function exHtml(k,x){if(!x.g||x.g==='Rest')return '';
+return x.g.split(' + ').filter(n=>EX[n]).map(n=>`<section class="ex-sec"><h4>${n}</h4><div class="ex-row ex-head"><span>Exercise</span><span>Set 1</span><span>Set 2</span><span>Set 3</span><span>Set 4</span></div>${EX[n].map(e=>{const id=n+'|'+e,v=(x.r||{})[id]||[];
+return `<div class="ex-row"><span>${e}</span>${[0,1,2,3].map(i=>`<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-rep="${k}" data-ex="${id}" data-set="${i}" value="${esc(v[i]||'')}" aria-label="${e}, set ${i+1} reps">`).join('')}</div>`}).join('')}</section>`).join('')}
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.rep)return;t.value=t.value.replace(/\D/g,'');
+const k=t.dataset.rep,p={...(G.plan||{})},x={...(p[k]||{})},r={...(x.r||{})},v=[...(r[t.dataset.ex]||['','','',''])];
+v[+t.dataset.set]=t.value;r[t.dataset.ex]=v;x.r=r;p[k]=x;const n={...G,plan:p};if(sv('ws_gym_v1',n))G=n});
 function rgwk(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+gW);
 $('#gwl').textContent=d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
 const k=isoD(d),x=(G.plan||{})[k]||{};
-const h=`<div class="wd${k===today()?' now':''}"><h3>${d.toLocaleDateString(undefined,{weekday:'long'})}<small>${d.toLocaleDateString(undefined,{day:'numeric',month:'long'})}</small></h3><div><select data-ws="${k}" aria-label="Muscle group">${GP.map(o=>`<option${o===x.g?' selected':''}>${o}</option>`).join('')}</select><textarea data-wn="${k}" placeholder="Notes and reps count, e.g. Bench 4x10">${esc(x.n||'')}</textarea></div></div>`;
+const h=`<div class="wd${k===today()?' now':''}"><h3>${d.toLocaleDateString(undefined,{weekday:'long'})}<small>${d.toLocaleDateString(undefined,{day:'numeric',month:'long'})}</small></h3><div><select data-ws="${k}" aria-label="Muscle group">${GP.map(o=>`<option${o===x.g?' selected':''}>${o}</option>`).join('')}</select><textarea data-wn="${k}" placeholder="Notes">${esc(x.n||'')}</textarea>${exHtml(k,x)}</div></div>`;
 document.querySelectorAll('#gwk select').forEach(x=>(x._portals||[]).forEach(n=>n.remove()));$('#gwk').innerHTML=h;document.querySelectorAll('#gwk select').forEach(enhanceSelect)}
 let gR=0;
 function rwr(){
@@ -3187,7 +3202,7 @@ function gaddlift(){const kg=parseFloat($('#glK').value);if(!(kg>0)){toast('Type
  const r=parseInt($('#glR').value,10);
  const n={...G,lifts:[...(G.lifts||[]),{id:uid(),d:$('#glD').value||today(),k:liftSel,kg:Math.round(kg*10)/10,r:r>0?String(r):''}]};
  if(!sv('ws_gym_v1',n))return;G=n;$('#glK').value='';$('#glR').value='';rlift(true);toast(lnm(liftSel)+' saved.')}
-function rgym(){rghero();rgcal();rgph();rgwk();rlift();rwr();const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#nutrientGroups')))renderNutrients()}
+function rgym(){rghero();rgcal();rgph();if(!document.activeElement?.dataset?.rep)rgwk();rlift();rwr();const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#nutrientGroups')))renderNutrients()}
 document.addEventListener('click',e=>{
 const o=e.target.closest('[data-mn]'),im=e.target.closest('.mm');
 if(o){const m=o.nextElementSibling,was=m.hidden;document.querySelectorAll('.mm').forEach(x=>x.hidden=true);m.hidden=!was;return}
@@ -3209,8 +3224,8 @@ else if(d.liftdel){const n={...G,lifts:(G.lifts||[]).filter(x=>x.id!==d.liftdel)
 else if(b.id==='glAdd')gaddlift()});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset.ws||t.dataset.wn;if(!k)return;
 const p={...(G.plan||{})},x={...(p[k]||{})};if(t.dataset.ws)x.g=t.value;else x.n=t.value.trim();
-if((x.g&&x.g!=='Rest')||x.n)p[k]=x;else delete p[k];
-const n={...G,plan:p};if(sv('ws_gym_v1',n))G=n});
+if((x.g&&x.g!=='Rest')||x.n||x.r)p[k]=x;else delete p[k];
+const n={...G,plan:p};if(sv('ws_gym_v1',n)){G=n;if(t.dataset.ws)rgwk()}});
 $('#gpd').value=today();
 
 /* ===== Automatic sync =====
