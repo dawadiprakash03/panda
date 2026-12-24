@@ -950,6 +950,15 @@ def valid_collection(key: str, value: Any) -> bool:
     )
 
 
+# Revisions are millisecond timestamps, so they never repeat after the server's
+# data is reset. Anything below this is an old-style counter (1, 2, 3 ...).
+_LEGACY_REV = 10**12
+
+
+def next_rev(cur: int) -> int:
+    return max(cur + 1, int(time.time() * 1000))
+
+
 def merge_conflict(key: str, server_val: Any, client_val: Any) -> Any:
     """Two devices changed the same collection at once. Keep everything:
     the sending device's version of each item wins, items only the server has are kept."""
@@ -970,7 +979,13 @@ def merge_conflict(key: str, server_val: Any, client_val: Any) -> Any:
         out = {**s, **c}
         for sub in ("log", "plan"):
             out[sub] = {**(s.get(sub) or {}), **(c.get(sub) or {})}
-        out["photos"] = merge_by_id(list(s.get("photos") or []), list(c.get("photos") or []))
+        for sub in ("photos", "lifts"):
+            out[sub] = merge_by_id(list(s.get(sub) or []), list(c.get(sub) or []))
+        s_nut, c_nut = s.get("nutLog") or {}, c.get("nutLog") or {}
+        out["nutLog"] = {
+            day: {**(s_nut.get(day) or {}), **(c_nut.get(day) or {})}
+            for day in {**s_nut, **c_nut}
+        }
         return out
     seen = {x.get("id") for x in client_val if x.get("id")}
     extra = [x for x in (server_val or []) if x.get("id") and x["id"] not in seen]
@@ -1007,17 +1022,19 @@ def sync_exchange(path: Path, body: dict[str, Any]) -> dict[str, Any]:
                     # opening the link at the same moment never duplicate the starter tasks.
                     if cur == 0 and not stored:
                         data[key] = ch["value"]
-                        rev[key] = cur + 1
+                        rev[key] = next_rev(cur)
                         dirty = True
                     else:
                         out[key] = data.get(key, _empty_for(key))
                     continue
-                if base == cur and (cur > 0 or not stored):
+                # An old-style number can match by accident after a reset, so merge instead.
+                trusted = base == cur and (cur >= _LEGACY_REV or (cur == 0 and not stored))
+                if trusted:
                     data[key] = ch["value"]
                 else:
                     data[key] = merge_conflict(key, data.get(key), ch["value"])
                     out[key] = data[key]  # the device must adopt the merged result
-                rev[key] = cur + 1
+                rev[key] = next_rev(cur)
                 dirty = True
             elif int(have.get(key, 0) or 0) != cur:
                 out[key] = data.get(key, _empty_for(key))
@@ -1034,7 +1051,7 @@ def commit_data(path: Path, mutate: Any) -> dict[str, Any]:
         mutate(data)
         for k in SYNC_KEYS:
             if json.dumps(data.get(k), sort_keys=True) != before[k]:
-                data["_rev"][k] = int(data["_rev"].get(k, 0)) + 1
+                data["_rev"][k] = next_rev(int(data["_rev"].get(k, 0)))
         save_data(data, path)
         return data
 
