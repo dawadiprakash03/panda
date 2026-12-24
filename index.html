@@ -3125,10 +3125,13 @@ const EX={'Chest':['Chest press','Incline chest press','Cable fly'],'Biceps':['B
 'Shoulders':['Dumbbell press','Lateral raises','Rear delt fly','Traps (shrugs)'],'Forearms':['Forearm curl','Reverse bar curl','Hammer curl']};
 function exHtml(k,x){if(!x.g||x.g==='Rest')return '';
 return x.g.split(' + ').filter(n=>EX[n]).map(n=>`<section class="ex-sec"><h4>${n}</h4><div class="ex-row ex-head"><span>Exercise</span><span>Set 1</span><span>Set 2</span><span>Set 3</span><span>Set 4</span></div>${EX[n].map(e=>{const id=n+'|'+e,v=(x.r||{})[id]||[];
-return `<div class="ex-row"><span>${e}</span>${[0,1,2,3].map(i=>`<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-rep="${k}" data-ex="${id}" data-set="${i}" value="${esc(v[i]||'')}" aria-label="${e}, set ${i+1} reps">`).join('')}</div>`}).join('')}</section>`).join('')}
+return `<div class="ex-row"><span>${e}</span>${[0,1,2,3].map(i=>`<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-rep="${k}" data-ex="${id}" data-set="${i}" value="${esc(v[i]||'')}" aria-label="${e}, set ${i+1} reps">`).join('')}</div>`}).join('')}</section>`).join('')+'<button type="button" class="btn" data-repsave>Save to weekly report</button>'}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.rep)return;t.value=t.value.replace(/\D/g,'');
 const k=t.dataset.rep,p={...(G.plan||{})},x={...(p[k]||{})},r={...(x.r||{})},v=[...(r[t.dataset.ex]||['','','',''])];
 v[+t.dataset.set]=t.value;r[t.dataset.ex]=v;x.r=r;p[k]=x;const n={...G,plan:p};if(sv('ws_gym_v1',n))G=n});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-repsave]'))return;if(sv('ws_gym_v1',G))toast('Saved. See it in the Weekly report.')});
+function repsFor(x){return Object.entries(x.r||{}).filter(([,v])=>v.some(n=>n)).map(([id,v])=>{const [sec,name]=id.split('|');
+return `<p>${esc(sec)} · ${esc(name)}: ${v.map((n,i)=>n?`Set ${i+1}: ${esc(n)}`:'').filter(Boolean).join(', ')}</p>`}).join('')}
 function rgwk(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+gW);
 $('#gwl').textContent=d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
 const k=isoD(d),x=(G.plan||{})[k]||{};
@@ -3149,9 +3152,10 @@ function rwr(){
  const SECS=[['Daily progress','p'],['Things I achieved','a'],['Mistakes I made','m'],['Things I need to correct','f']];
  const t0=today();
  const dayCards=ent.map(r=>{const k=isoD(r.d),secs=SECS.filter(([,f])=>r.l[f]),pe=entries.filter(x=>x.d===k&&(x.w||x.f)),
+  reps=repsFor(r.p),
   food=NUTRIENT_TYPES.map(t=>{const l=((G.nutLog||{})[k]||{})[t]||[];return l.length?`<div class="wr-sec"><span>${t}</span><p>${l.map(x=>esc(x.source)+(t==='Tea'?(x.cups?', '+esc(x.cups)+' cups':'')+(x.sugar==='yes'?', with sugar':''):(x.grams?', '+esc(x.grams)+' g':''))).join('; ')}</p></div>`:''}).join(''),
   tags=pe.map(x=>(x.w?`<span class="wtag">${esc(x.w)} kg</span>`:'')+(x.f&&FEEL[x.f]?`<span class="feel f${x.f}">${FEEL[x.f]}</span>`:'')).join('');
-  return `<div class="wr-day${secs.length||food?'':' empty'}${k===t0?' now':''}"><div class="wr-dh"><b>${dn(r)}${k===t0?' · Today':''}</b>${tags}</div>${secs.length?secs.map(([t,f])=>`<div class="wr-sec"><span>${t}</span><p>${esc(r.l[f])}</p></div>`).join(''):food?'':'<p class="mut">Nothing written.</p>'}${food}</div>`}).join('');
+  return `<div class="wr-day${secs.length||food||reps?'':' empty'}${k===t0?' now':''}"><div class="wr-dh"><b>${dn(r)}${k===t0?' · Today':''}</b>${tags}</div>${secs.length?secs.map(([t,f])=>`<div class="wr-sec"><span>${t}</span><p>${esc(r.l[f])}</p></div>`).join(''):food||reps?'':'<p class="mut">Nothing written.</p>'}${reps?`<div class="wr-sec"><span>Workout reps</span>${reps}</div>`:''}${food}</div>`}).join('');
  const nut='';
  const grid=[[`${done}${planned?' / '+planned:''}`,planned?'Workouts done / planned':'Workouts done'],[missed,'Marked not done'],[water?water.toFixed(1)+' L':'–','Water in total'],[wDays.length?(water/wDays.length).toFixed(1)+' L':'–','Water per day'],[cal?Math.round(cal):'–','Calories in total'],[cDays.length?Math.round(cal/cDays.length):'–','Calories per day'],[lastW?lastW+' kg':'–','Latest weight'],[photos.length,'Progress photos']].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('');
  $('#wrBody').innerHTML=`<div class="wr-grid">${grid}</div><div class="wr-scroll"><table class="wr-table"><thead><tr><th>Day</th><th>Plan</th><th>Gym</th><th>Water</th><th>Calories</th><th>Plan notes</th></tr></thead><tbody>${rows}</tbody></table></div><div class="wr-h">Day by day</div>${dayCards}${photos.length?`<div class="wr-h">Progress photos</div><div class="wr-photos">${photos.map(x=>`<img src="${x.s}" data-img alt="Progress photo ${esc(x.d)}" title="${esc(x.d)}${x.w?' - '+esc(x.w)+' kg':''}">`).join('')}</div>`:''}${nut?`<div class="wr-h">Nutrients list (current)</div><ul class="wr-list">${nut}</ul>`:''}`;
